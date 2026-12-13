@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>알바 고용보험 대상 계산기 — 2027 월 보수 80만원 기준 확인</title>
+<meta name="description" content="내 알바도 고용보험 대상일까? 2027년 1월부터 '주 15시간'이 아니라 '월 보수 80만원'으로 바뀌는 고용보험 가입 기준으로 시급·주 근무시간만 넣으면 가입 대상인지, 80만원까지 몇 시간이 더 필요한지 바로 알려 줍니다.">
+<link rel="canonical" href="https://kyoobaeklee.github.io/employment-insurance/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="내 알바도 고용보험 대상? — 2027년부터 월 보수 80만원 기준">
+<meta property="og:description" content="시급·주 근무시간으로 2026 현행(주 15시간)과 2027 새 기준(월 80만원)을 나란히 판정. 비과세 식대 제외, 투잡 합산, 3개월 근무 예외까지.">
+<meta property="og:url" content="https://kyoobaeklee.github.io/employment-insurance/">
+<meta property="og:locale" content="ko_KR">
+<style>
+  :root { --c:#1f6feb; --bg:#f6f8fa; --warn:#cf222e; --ok:#1a7f37; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; background:var(--bg); color:#1f2328; line-height:1.6; }
+  main { max-width:640px; margin:0 auto; padding:16px; }
+  h1 { font-size:1.4rem; margin:8px 0 4px; }
+  h2 { font-size:1.15rem; margin-top:32px; }
+  h3 { font-size:1rem; margin:16px 0 4px; }
+  .card { background:#fff; border:1px solid #d0d7de; border-radius:12px; padding:16px; margin:16px 0; }
+  label { display:block; font-weight:600; margin:12px 0 4px; }
+  label.chk { font-weight:400; display:flex; gap:8px; align-items:flex-start; }
+  label.chk input { width:auto; margin-top:5px; }
+  input, select { width:100%; font-size:1.1rem; padding:9px; border:1px solid #d0d7de; border-radius:8px; background:#fff; }
+  .row { display:flex; gap:8px; } .row > div { flex:1; min-width:0; }
+  table { width:100%; border-collapse:collapse; margin-top:12px; }
+  td, th { padding:8px 4px; border-bottom:1px solid #eaeef2; text-align:left; }
+  td:last-child, th:last-child { text-align:right; font-weight:600; }
+  tr.big td { font-size:1.2rem; color:var(--c); }
+  .num td, .num th { text-align:right; } .num td:first-child, .num th:first-child { text-align:left; }
+  .sub { color:#59636e; font-size:.9rem; }
+  .news { background:#ddf4ff; border:1px solid #9cd1f5; border-radius:12px; padding:12px 16px; font-size:.95rem; }
+  .src { background:#fff8e1; border:1px solid #f0d58c; border-radius:12px; padding:12px 16px; font-size:.9rem; }
+  footer { color:#59636e; font-size:.85rem; margin:32px 0; }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9707890119479925" crossorigin="anonymous"></script>
+</head>
+<body>
+<main>
+<h1>내 알바도 고용보험 대상? (2027 새 기준)</h1>
+<p class="sub">시급과 주 근무시간(또는 월급)을 넣으면 <b>2026년 현행 기준</b>과 <b>2027년 1월 1일부터 바뀌는 기준</b>으로 고용보험 가입 대상인지 나란히 판정합니다.</p>
+
+<p class="news"><b>2027년부터 "주 15시간" → "월 보수 80만원"</b> — 2026년 3월 17일 공포된 고용보험법 개정(법률 제21473호)으로 2027년 1월 1일부터 고용보험 적용 기준이 일한 시간에서 받은 보수로 바뀝니다. 기준 금액 80만원은 시행령 개정안(2026년 7월 입법예고)에 담긴 값으로, <b>2026년 12월 14일 현재 시행령 공포 전(예정)</b>입니다. 공포되면 바로 반영합니다.</p>
+
+<section class="card" aria-label="고용보험 적용 판정">
+  <div class="row">
+    <div><label for="mode">급여 방식</label>
+    <select id="mode"><option value="hour">시급</option><option value="month">월급(세전)</option></select></div>
+    <div><label for="amt" id="amtLabel">시급 (원)</label><input id="amt" type="number" min="0" step="10" value="10700" inputmode="numeric"></div>
+  </div>
+  <div class="row">
+    <div><label for="hours">주 근무시간 (계약상)</label><input id="hours" type="number" min="0" max="52" step="0.5" value="15" inputmode="decimal"></div>
+    <div><label for="nontax">비과세 수당 (월, 원)</label><input id="nontax" type="number" min="0" step="10000" value="0" inputmode="numeric"></div>
+  </div>
+  <label for="period">이 일자리 근무 기간</label>
+  <select id="period">
+    <option value="short">1개월 이상 ~ 3개월 미만 (또는 아직 모름)</option>
+    <option value="long">3개월 이상 계속 (예정 포함)</option>
+    <option value="day">1개월 미만 (일용직·단기 알바)</option>
+  </select>
+  <label for="other">다른 일자리 월 보수 합계 (투잡이면, 원)</label>
+  <input id="other" type="number" min="0" step="10000" value="0" inputmode="numeric">
+  <label class="chk"><input id="insured" type="checkbox"> 2026년에 이 일자리에서 이미 고용보험에 가입돼 있다</label>
+  <label class="chk"><input id="age65" type="checkbox"> 만 65세 이후에 새로 고용됐다</label>
+  <table id="out"><tbody><tr class="big"><td>2027년 1월부터</td><td>가입 대상</td></tr></tbody></table>
+  <p class="sub" id="note"></p>
+</section>
+
+<article>
+<h2>2027년에 무엇이 바뀌나요?</h2>
+<p>지금(2026년)은 한 사업장에서 <b>주 15시간(월 60시간) 이상</b> 일하기로 했으면 고용보험 대상입니다. 2027년 1월 1일부터는 시간 대신 <b>그 사업장에서 받는 한 달 보수가 80만원 이상</b>인지로 판단합니다. 일하는 시간이 짧아도 시급이 높아 월 80만원을 넘으면 가입 대상이 되고, 여러 곳에서 조금씩 버는 사람은 합쳐서 80만원이 넘으면 본인이 신청해 가입할 수 있습니다.</p>
+<ul>
+<li><b>보수</b>는 세전 근로소득에서 <b>비과세 수당을 뺀 금액</b>입니다(고용보험법 제2조 제5호). 식대(월 20만원까지)처럼 세금을 안 떼는 돈은 80만원에 들어가지 않습니다. 월급 95만원에 식대 20만원이 끼어 있으면 보수는 75만원입니다.</li>
+<li>예외는 그대로 남습니다. <b>일용근로자</b>(1개월 미만 고용)와 <b>같은 곳에서 3개월 이상 계속 일하는 사람</b>은 보수가 80만원에 못 미쳐도 적용됩니다(개정법 제10조 제2항).</li>
+<li>2027년 1월 1일 전에 이미 가입한 사람은 새 기준에 못 미쳐도 <b>그 일을 그만둘 때까지 가입이 유지</b>됩니다(부칙 제2조).</li>
+<li>바뀌는 건 고용보험뿐입니다. 주휴수당·연차·퇴직금은 여전히 주 15시간 기준이고, 국민연금·건강보험도 각자 기준을 따릅니다(고용노동부 웹진 2026-09).</li>
+</ul>
+
+<h2>최저시급 알바는 달라지는 게 없나요?</h2>
+<p>거의 없습니다. 2027년 최저시급 10,700원으로 <b>주 15시간</b> 일하면 주휴수당 3시간이 붙어 한 달 약 78시간, <b>834,600원</b>이라 80만원을 넘습니다. 그런데 <b>주 14시간</b>이면 주휴수당이 안 생겨 한 달 61시간, <b>652,700원</b>에 그칩니다. 주휴수당이 주 15시간부터 생기기 때문에 최저시급이면 결국 문턱이 주 15시간 근처에 남습니다. 달라지는 쪽은 <b>시급이 높은 짧은 알바</b>입니다. 시급 15,000원이면 주 12.5시간(월 54시간, 810,000원)만 일해도 2027년부터 대상이 됩니다.</p>
+
+<h3>시급별로 80만원이 되는 가장 짧은 주 근무시간</h3>
+<table class="num">
+<tr><th>시급</th><th>주 근무시간</th><th>월 보수 (주휴 포함)</th></tr>
+<tr><td>10,700원 (2027 최저)</td><td>15시간</td><td>834,600원</td></tr>
+<tr><td>12,000원</td><td>15시간</td><td>936,000원</td></tr>
+<tr><td>13,000원</td><td>14.5시간</td><td>819,000원</td></tr>
+<tr><td>15,000원</td><td>12.5시간</td><td>810,000원</td></tr>
+<tr><td>20,000원</td><td>9.5시간</td><td>820,000원</td></tr>
+</table>
+<p class="sub">월 시간 = (주 근무시간 + 주휴시간) × 365 ÷ 7 ÷ 12를 반올림(<a href="/alba-calc/">알바 월급 계산기</a>와 같은 식). 비과세 수당이 없다고 보고 0.5시간 단위로 계산했습니다. 실제 판정은 그달 실제로 받은 보수로 하므로 주가 4번인 달과 5번인 달에 따라 조금 달라질 수 있습니다.</p>
+
+<h2>예시로 보기</h2>
+<h3>① 카페 알바, 시급 10,700원, 주 15시간, 2개월째</h3>
+<p>2026년: 주 15시간이라 대상. 2027년: 월 보수 834,600원으로 80만원 이상이라 대상. 근로자가 내는 고용보험료(실업급여분 0.9%)는 한 달 약 7,510원입니다.</p>
+<h3>② 학원 보조, 시급 14,000원, 주 13.5시간, 1개월째</h3>
+<p>2026년: 주 15시간 미만이라 적용 제외(3개월을 넘기면 대상). 2027년: 월 59시간 × 14,000원 = 826,000원으로 <b>처음부터 대상</b>이 됩니다. 이번 개편으로 새로 들어가는 대표적인 경우입니다.</p>
+<h3>③ 투잡, 편의점 주 10시간 + 배달 대행 사무 보조 월 40만원</h3>
+<p>편의점 한 곳은 월 43시간 × 10,700원 = 460,100원이라 혼자서는 미달입니다. 2027년부터는 다른 곳 보수 40만원과 합쳐 860,100원이 되므로 <b>본인이 보수 합산을 신청하면</b> 가입할 수 있습니다. 신청은 합산할 달의 다음 달 1일부터 3개월이 되는 달 말일까지 해야 합니다(시행령 개정안 제3조의3). 2026년에는 이런 합산 제도가 없습니다.</p>
+
+<h2>자주 묻는 질문</h2>
+<h3>80만원은 확정인가요?</h3>
+<p>"시간이 아니라 보수로 본다"는 것과 시행일(2027년 1월 1일)은 법률로 확정됐습니다. 구체적인 금액은 시행령으로 정하는데, 고용노동부가 2026년 7월 10일~8월 19일 입법예고한 개정안의 값이 월 80만원입니다. 이 페이지는 그 값을 쓰고 '예정'으로 표시합니다. 개정 시행령이 공포되면 확인해 반영합니다.</p>
+<h3>고용보험에 들면 월급에서 얼마나 빠지나요?</h3>
+<p>근로자는 보수의 <b>0.9%</b>(실업급여 보험료율 1.8%의 절반)를 냅니다. 80만원이면 7,200원, 100만원이면 9,000원입니다. 2027년 요율을 1.0%로 올리는 안이 입법예고돼 있지만 아직 확정 전입니다. 다른 보험료까지 보려면 <a href="/insurance-calc/">4대보험 계산기</a>를 쓰세요.</p>
+<h3>3.3% 떼는 프리랜서도 대상인가요?</h3>
+<p>이 판정은 근로계약을 맺은 근로자(알바·직원) 기준입니다. 사업소득으로 3.3%를 떼는 프리랜서는 근로자 고용보험이 아니라 예술인·노무제공자 고용보험 대상인지 따로 봐야 하고, 노무제공자는 이미 월 보수 80만원 기준을 씁니다. 다만 이름만 프리랜서이고 실제로 지시받으며 일하면 근로자입니다. 세금은 <a href="/freelance-tax/">3.3% 계산기</a>에서 확인하세요.</p>
+<h3>만 65세 이후에 새로 취업했는데요?</h3>
+<p>고용보험 적용은 되지만 실업급여와 육아휴직 급여는 받을 수 없고(고용보험법 제10조 제3항), 그래서 근로자가 내는 실업급여 보험료도 걷지 않습니다(보험료징수법 제13조 제3항). 65세 전부터 같은 곳에서 계속 일해 온 사람은 해당하지 않습니다.</p>
+<h3>사장님이 가입을 안 해 줘요.</h3>
+<p>대상인데 신고가 안 됐다면 근로복지공단(1588-0075)이나 고용24에서 피보험자격 확인을 청구할 수 있습니다. 2027년부터는 국세청에 신고된 소득 자료로 가입 누락을 매달 확인하는 방식으로 바뀝니다.</p>
+
+<div class="src"><b>기준·출처 (확인일 2026-12-14)</b><br>
+· 적용 기준을 보수로 변경, 2027-01-01 시행·경과조치: <a href="https://www.law.go.kr/법령/고용보험법/(21473,20260317)">고용보험법 법률 제21473호</a>(2026-03-17 공포) 제10조, 부칙 제1조·제2조<br>
+· 월 보수 80만원·보수 합산 신청: <a href="https://opinion.lawmaking.go.kr/gcom/ogLmPp/87538?isOgYn=Y">고용보험법 시행령 일부개정령안 입법예고</a>(고용노동부공고 제2026-357호) 안 제3조·제3조의3 — 공포 전<br>
+· 현행 주 15시간·월 60시간, 3개월·일용 예외: <a href="https://www.law.go.kr/법령/고용보험법시행령/제3조">고용보험법 시행령 제3조</a><br>
+· 보수 = 근로소득 − 비과세: <a href="https://www.law.go.kr/법령/고용보험법/제2조">고용보험법 제2조 제5호</a><br>
+· 근로자 보험료 0.9%, 65세 이후 고용 시 실업급여 보험료 면제: <a href="https://www.law.go.kr/법령/고용보험및산업재해보상보험의보험료징수등에관한법률/제13조">보험료징수법 제13조</a>, 고용보험법 시행령 제12조<br>
+· 다른 제도는 각자 기준 유지: <a href="https://www.labor21.kr/2026/09/04.php">고용노동부 웹진 월간 내일 2026-09</a> / 80만원 근거: <a href="https://www.newsis.com/view/NISX20260710_0003703799">뉴시스 2026-07-10</a></div>
+</article>
+
+<!-- tool-nav -->
+<nav aria-label="무료 계산기 전체" style="margin:28px 0 0;padding:14px 16px;border-top:1px solid #d0d7de;font-size:.92rem;line-height:1.9"><b>무료 계산기 전체</b><br><a href="/alba-calc/">주휴수당·알바 월급 계산기</a> · <a href="/salary-calc/">연봉 실수령액 계산기</a> · <a href="/severance-calc/">퇴직금 계산기</a> · <a href="/leave-calc/">연차 계산기</a> · <a href="/wage-calc/">통상임금 계산기(연장·야간·휴일수당)</a> · <a href="/savings-calc/">예금·적금 이자 계산기</a> · <a href="/pyeong-calc/">평수 계산기</a> · <a href="/calculator/">계산기(일반·공학용)</a> · <a href="/percent-calc/">퍼센트 계산기</a> · <a href="/ratio-calc/">비율 계산기</a> · <a href="/char-count/">글자수 세기</a> · <a href="/typing/">타자연습(타수 측정)</a> · <a href="/reaction-test/">반응속도 테스트</a> · <a href="/age-calc/">만 나이 계산기</a> · <a href="/brokerage-fee/">중개수수료(복비) 계산기</a> · <a href="/acquisition-tax/">취득세 계산기</a> · <a href="/gift-tax/">증여세 계산기</a> · <a href="/elec-calc/">전기요금 계산기</a> · <a href="/date-calc/">날짜·D-day·영업일 계산기</a> · <a href="/career-calc/">경력 계산기(재직기간 합산)</a> · <a href="/time-calc/">시간·근무시간 계산기</a> · <a href="/world-time/">세계시간·시차 계산기</a> · <a href="/exchange-calc/">환율 계산기</a> · <a href="/lunar-calc/">음력 양력 변환기</a> · <a href="/tti-calc/">띠 계산기(2027 띠별 나이표)</a> · <a href="/loan-calc/">대출 이자 계산기</a> · <a href="/prepay-calc/">중도상환수수료 계산기</a> · <a href="/dsr-calc/">DSR·주담대 한도 계산기</a> · <a href="/installment-calc/">할부 계산기</a> · <a href="/stock-avg/">물타기·평단가 계산기</a> · <a href="/stock-return/">주식 수익률 계산기</a> · <a href="/vat-calc/">부가세 계산기</a> · <a href="/discharge-calc/">전역일 계산기</a> · <a href="/bmi-calc/">BMI·비만도 계산기</a> · <a href="/bmr-calc/">기초대사량 계산기</a> · <a href="/ovulation-calc/">배란일·임신 주수 계산기</a> · <a href="/car-tax/">자동차세 계산기</a> · <a href="/fuel-calc/">기름값 계산기(주유비·출퇴근 유류비)</a> · <a href="/yearend-calc/">연말정산 계산기</a> · <a href="/insurance-calc/">4대보험 계산기</a> · <a href="/parental-leave/">육아휴직·출산휴가 급여 계산기</a> · <a href="/freelance-tax/">3.3% 계산기(프리랜서 원천징수)</a> · <a href="/gpa-calc/">학점 계산기</a> · <a href="/ladder-game/">사다리타기</a> · <a href="/spin-wheel/">돌림판 돌리기</a> · <a href="/draw-lots/">제비뽑기·당첨자 추첨</a> · <a href="/unit-convert/">단위 변환기</a> · <a href="/roman-numeral/">로마숫자 변환기</a> · <a href="/prime-factor/">소인수분해·최대공약수·최소공배수 계산기</a> · <a href="/timer/">타이머·스톱워치</a> · <a href="/qr-code/">QR코드 만들기</a> · <a href="/image-compress/">사진 용량 줄이기</a> · <a href="/compound-calc/">복리 계산기</a> · <a href="/">계산기 모음 홈</a></nav>
+<!-- /tool-nav -->
+<footer>
+  이 판정은 참고용이며 법률 상담이 아닙니다. 실제 가입 여부는 근로복지공단의 피보험자격 판정을 따릅니다. 입력한 값은 브라우저 안에서만 계산하고 어디에도 저장·전송하지 않습니다.
+</footer>
+</main>
+<img src="https://hits.sh/kyoobaeklee.github.io/employment-insurance.svg" alt="" width="1" height="1" style="position:absolute;left:-9999px">
+<script src="ei.js"></script>
+<script>
+var $ = function (id) { return document.getElementById(id); };
+var n = function (v) { return Math.round(v).toLocaleString('ko-KR') + '원'; };
+var LABEL = { 'in': '가입 대상', keep: '가입 유지 (경과조치)', sum: '합산 신청하면 가입', out: '적용 제외' };
+function row(r) { return '<tr' + (r[2] ? ' class="big"' : '') + '><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>'; }
+function render() {
+  var hour = $('mode').value === 'hour', A = +$('amt').value, W = +$('hours').value;
+  $('amtLabel').textContent = hour ? '시급 (원)' : '월급 (세전, 원)';
+  if (!(A > 0) || !(W >= 0) || W > 52) { $('out').innerHTML = row(['시급(월급)과 주 근무시간을 넣어 주세요', '']); $('note').textContent = ''; return; }
+  var inp = { mode: hour ? 'hour' : 'month', wage: A, monthPay: A, weekHours: W, nontax: +$('nontax').value || 0,
+    period: $('period').value, other: +$('other').value || 0, insured: $('insured').checked, age65: $('age65').checked };
+  var x = judge2027(inp), y = judge2026(inp), out = [];
+  out.push(['2027년 1월부터', LABEL[x.status] + (EI.PENDING ? ' <span class="sub">(80만원 예정)</span>' : ''), 1]);
+  out.push(['이유', x.why]);
+  out.push(['이 일자리 월 보수', n(x.pay) + (x.hours !== null ? ' (월 ' + x.hours + '시간)' : '') + (inp.nontax ? ' — 비과세 ' + n(inp.nontax) + ' 제외' : '')]);
+  if (x.gap > 0) {
+    out.push(['80만원까지 부족', n(x.gap)]);
+    if (hour) { var mh = minWeekHours(A, inp.nontax); if (mh !== null) out.push(['이 시급으로 80만원이 되려면', '주 ' + mh + '시간 이상']); }
+  }
+  if (x.status !== 'out') out.push(['근로자 고용보험료 (0.9%)', inp.age65 ? '0원 (65세 이후 고용, 실업급여 보험료 없음)' : '월 약 ' + n(employeePremium(x.pay, false))]);
+  out.push(['2026년 현행 기준', LABEL[y.status]]);
+  out.push(['현행 판정 이유', y.why]);
+  $('out').innerHTML = out.map(row).join('');
+  $('note').textContent = inp.age65 && x.status !== 'out' ? '65세 이후 새로 고용되면 고용보험은 적용되지만 실업급여·육아휴직 급여는 받을 수 없습니다.' : '';
+}
+document.querySelector('main').addEventListener('input', render);
+document.querySelector('main').addEventListener('change', render);
+render();
+</script>
+<p style="text-align:center;font-size:.85rem;color:#666;margin:32px 0 16px"><a href="/about.html">사이트 소개·문의</a> · <a href="/privacy.html">개인정보처리방침</a></p>
+</body>
+</html>
